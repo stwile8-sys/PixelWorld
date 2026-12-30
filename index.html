@@ -30,26 +30,26 @@ const typed=(s,t,a,cps)=>s.slice(0,Math.max(0,Math.floor((t-a)*cps)));
 function text(s,px,py,font,col,al){x.font=font;x.fillStyle=col;x.textAlign=al||'left';x.fillText(s,px,py)}
 function intro(t,press){const f='24px '+MONO;
  x.globalAlpha=press===null?1:1-clamp((t-press-.1)/.35);
- text(typed('[system] Initializing heart.PROTOCOL_v2.0...',t,.3,24),38,440,f,'#ff3b5c');
- if(t>1){text('[status]',38,490,f,'#fff');if(t>2.5){text('READY',170,490,'bold '+f,'#4ade80')}}
+ text(typed('[system] Initializing heart.PROTOCOL_v2.0...',t,.3,24),38,440,f,'#ff5fae');
+ if(t>1){text('[status]',38,490,f,'#fff');if(t>2.5){text('READY',170,490,'bold '+f,'#ffb3d9')}}
  text(typed('> Секретное сообщение для тебя, открой его',t,2.9,30),38,578,'italic 22px '+MONO,'#fff');
  if(t>4.4){const hit=press!==null&&t>=press;
-  if(hit){x.shadowColor='#ff0033';x.shadowBlur=35}
-  x.fillStyle=hit?'#ff0033':'#8f0020';x.fillRect(38,636,470,72);x.shadowBlur=0;
-  x.strokeStyle='#ff3b5c';x.lineWidth=2;x.strokeRect(38,636,470,72);
+  if(hit){x.shadowColor='#ff2e93';x.shadowBlur=35}
+  x.fillStyle=hit?'#ff2e93':'#a3155f';x.fillRect(38,636,470,72);x.shadowBlur=0;
+  x.strokeStyle='#ff5fae';x.lineWidth=2;x.strokeRect(38,636,470,72);
   x.strokeStyle='#fff';x.lineWidth=3;x.strokeRect(70,668,22,18);x.beginPath();x.arc(81,668,8,Math.PI,0);x.stroke();
   text('СЕКРЕТНОЕ СООБЩЕНИЕ',114,681,'bold 23px '+MONO,'#fff');
-  text('(или просто нажми в любом месте)',38,760,'18px '+MONO,'#999')}
+  text('(или просто нажми в любом месте)',38,760,'18px '+MONO,'#d98cb3')}
  x.globalAlpha=1}
 function heart(h){ // h: время от первого удара музыки
  const end=words.length*BEAT/2, ph=((h%BEAT)+BEAT)%BEAT, kick=h<0?0:Math.exp(-ph*9);
  const beat=1+(h>end?.045:.012)*kick;
  x.save();x.translate(360,590);x.scale(beat,beat);x.translate(-360,-590);x.textBaseline='middle';
  for(const o of words){const a=h-o.at;if(a<0)continue;
-  const k=clamp((a-.12)/.45),c=[255,Math.round(255-190*k),Math.round(255-190*k)],pop=1+.6*Math.pow(1-clamp(a/.22),2);
+  const k=clamp((a-.12)/.45),c=[255,Math.round(255-160*k),Math.round(255-85*k)],pop=1+.6*Math.pow(1-clamp(a/.22),2);
   x.save();x.translate(o.cx,o.cy);x.scale(pop,pop);text(o.t,0,0,'bold '+o.sz+'px '+SANS,'rgb('+c+')','center');x.restore()}
  x.restore();
- x.globalAlpha=clamp((h-end)/1.2);x.shadowColor='#ff0033';x.shadowBlur=30+30*kick;
+ x.globalAlpha=clamp((h-end)/1.2);x.shadowColor='#ff2e93';x.shadowBlur=30+30*kick;
  text('Я тебя люблю ❤',360,1030,'bold 52px '+SANS,'#fff','center');x.shadowBlur=0;x.globalAlpha=1}
 function draw(t,press,h){x.setTransform(1,0,0,1,0,0);x.fillStyle='#000';x.fillRect(0,0,cv.width,cv.height);
  x.setTransform(S,0,0,S,OX,OY);x.textBaseline='alphabetic';
